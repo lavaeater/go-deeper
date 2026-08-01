@@ -9,7 +9,7 @@ repository = "https://github.com/Tommie Nygren <tommie.nygren@gmail.com>/go-deep
 keywords = ["bevy", "game", "third-person", "topdown", "gamedev"]
 
 [dependencies.bevy]
-version = "0.18.1"
+version = "0.19.0"
 default-features = false
 features = [
 #     "3d",
@@ -29,30 +29,30 @@ features = [
     "serialize",
     "hotpatching",
     "reflect_auto_register",
-    "experimental_bevy_feathers",
-    "experimental_bevy_ui_widgets",
+    "bevy_feathers",
+    "bevy_ui_widgets",
 ]
 
 [dependencies]
 bevy_fix_cursor_unlock_web = "0.3"
-bevy_perf_ui = { version = "0.6", optional = true }                     # performance UI
-bevy-inspector-egui = { version = "0.36", optional = true }             # entity inspector
-bevy_skein = "0.5"                                                      # blender integration
+bevy_perf_ui = { version = "0.7.0", optional = true }                     # performance UI
+bevy-inspector-egui = { version = "0.37.0", optional = true }             # entity inspector
+bevy_skein = "0.6.0"                                                      # blender integration
 
 bevy_third_person_camera = { version = "0.4.0", optional = true }         # 3rd person camera
-bevy_top_down_camera = { version = "0.3", optional = true }             # top down camera
+bevy_top_down_camera = { version = "0.4.0", optional = true }             # top down camera
 
-avian3d = { version = "0.6.1", default-features = false, features = ["parry-f32", "3d", "f32"] }
-bevy_sprinkles = "0.2.0"                                                # 3d particles
+avian3d = { version = "0.7.0", default-features = false, features = ["parry-f32", "3d", "f32"] }
+bevy_sprinkles = "0.3.0"                                                # 3d particles
 bevy_ahoy =   { version = "0.1.0", default-features = false }      # character controller
-bevy_enhanced_input = { version = "0.24", features = ["serialize"] }    # keyboard/gamepad input
+bevy_enhanced_input = { version = "0.26.0", features = ["serialize"] }    # keyboard/gamepad input
 
-bevy_shuffle_bag = "0.4"                                                # deterministically random container
+bevy_shuffle_bag = "0.5.0"                                                # deterministically random container
 bevy_seedling = { version = "0.7", features = ["hrtf"] }                # audio plugin using firewheel
-firewheel = "0.10"
+firewheel = "0.12.1"
 
 # dialogue
-bevy_yarnspinner = "0.7"
+bevy_yarnspinner = "0.8.0"
 
 # to play with
 # bevy_open_vat
@@ -61,11 +61,11 @@ bevy_yarnspinner = "0.7"
 
 # misc
 easy-ext = "1"
-fundsp = "0.20"
+fundsp = "0.23.0"
 image = "0.25.6"
 noise = "0.9"                                                           # simplex noise for terrain scalar field
-ron = "0.10"
-rand = "0.9"
+ron = "0.12.2"
+rand = "0.10.2"
 serde = "1"
 thiserror = "2"
 # keep the following in sync with Bevy's dependencies
@@ -132,5 +132,4 @@ nonstandard_macro_braces = "warn"   # Make sure macros use their standard braces
 [patch.crates-io]
 bevy_ahoy = { git = "https://github.com/janhohenheim/bevy_ahoy" }
 bevy_perf_ui = { git = "https://github.com/olekspickle/perf_ui" }
-bevy_sprinkles = { git = "https://github.com/olekspickle/sprinkles" }
 

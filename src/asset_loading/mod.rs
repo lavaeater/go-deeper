@@ -2,7 +2,7 @@ use crate::*;
 use bevy::asset::Asset;
 use bevy_seedling::sample::AudioSample;
 use bevy_shuffle_bag::ShuffleBag;
-use bevy_sprinkles::prelude::ParticleSystemAsset;
+use bevy_sprinkles::prelude::ParticlesAsset;
 
 mod ron;
 mod tracking;
