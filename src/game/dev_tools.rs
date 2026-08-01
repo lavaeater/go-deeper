@@ -25,5 +25,5 @@ fn tab_trigger_system(mut commands: Commands) {
     commands.trigger(ToggleDebugUi);
 }
 fn toggle_debug_ui(_: On<ToggleDebugUi>, mut options: ResMut<UiDebugOptions>) {
-    options.toggle();
+    options.enabled = !options.enabled;
 }

@@ -4,8 +4,8 @@
 use avian3d::prelude::*;
 use bevy::log::tracing_subscriber::{field::MakeExt, fmt};
 use bevy::{
-    app::App, asset::AssetMetaCheck, asset::load_internal_binary_asset, ecs::error::error, log,
-    prelude::*, window::PrimaryWindow, winit::WINIT_WINDOWS,
+    app::App, asset::AssetMetaCheck, ecs::error::error, log, prelude::*, window::PrimaryWindow,
+    winit::WINIT_WINDOWS,
 };
 use bevy_enhanced_input::EnhancedInputPlugin;
 use bevy_skein::SkeinPlugin;
@@ -97,13 +97,15 @@ fn main() {
     ))
     .add_systems(Startup, set_window_icon);
 
-    // override default font
-    load_internal_binary_asset!(
-        app,
-        TextFont::default().font,
-        "../assets/fonts/Not-Jam-Mono-Clean-16.ttf",
-        |bytes: &[u8], _path: String| { Font::try_from_bytes(bytes.to_vec()).unwrap() }
-    );
+    // Override the default font. Bevy 0.19 keeps the default font at the default
+    // `AssetId`, so overriding it is just replacing that asset.
+    {
+        let mut fonts = app.world_mut().resource_mut::<Assets<Font>>();
+        let font = Font::from_bytes(
+            include_bytes!("../assets/fonts/Not-Jam-Mono-Clean-16.ttf").to_vec(),
+        );
+        fonts.insert(AssetId::default(), font).unwrap();
+    }
 
     app.run();
 }

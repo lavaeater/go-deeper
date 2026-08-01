@@ -48,8 +48,10 @@ bevy_ahoy =   { version = "0.1.0", default-features = false }      # character c
 bevy_enhanced_input = { version = "0.26.0", features = ["serialize"] }    # keyboard/gamepad input
 
 bevy_shuffle_bag = "0.5.0"                                                # deterministically random container
-bevy_seedling = { version = "0.7", features = ["hrtf"] }                # audio plugin using firewheel
-firewheel = "0.12.1"
+bevy_seedling = { version = "0.8", features = ["hrtf"] }                # audio plugin using firewheel
+# Pinned to the exact rev bevy_seedling uses, so `src/audio/fdsp_host.rs`
+# builds against the same firewheel the audio graph runs on.
+firewheel = { git = "https://github.com/BillyDM/Firewheel", rev = "fdf9fbb", default-features = false }
 
 # dialogue
 bevy_yarnspinner = "0.8.0"
@@ -130,6 +132,17 @@ collapsible_if = "allow"           # Queries may access many components, which w
 nonstandard_macro_braces = "warn"   # Make sure macros use their standard braces, such as `[]` for `bevy_ecs::children!`.
 
 [patch.crates-io]
-bevy_ahoy = { git = "https://github.com/janhohenheim/bevy_ahoy" }
-bevy_perf_ui = { git = "https://github.com/olekspickle/perf_ui" }
+bevy_ahoy = { git = "https://github.com/lavaeater/bevy_ahoy" }
+bevy_perf_ui = { git = "https://github.com/lavaeater/perf_ui" }
+# Upstream master is already on Bevy 0.19 (published 0.7.2 is not).
+bevy_seedling = { git = "https://github.com/corvusprudens/bevy_seedling" }
+bevy_fix_cursor_unlock_web = { path = "../bevy_fix_cursor_unlock_web" }
+# Local Bevy 0.19 bumps; swap to git URLs once these are forked to GitHub.
+bevy_shuffle_bag = { path = "../bevy_shuffle_bag" }
+bevy_third_person_camera = { path = "../bevy_third_person_camera" }
+bevy_yarnspinner = { path = "../YarnSpinner-Rust/crates/bevy_plugin" }
+yarnspinner = { path = "../YarnSpinner-Rust/crates/yarnspinner" }
+yarnspinner_core = { path = "../YarnSpinner-Rust/crates/core" }
+yarnspinner_compiler = { path = "../YarnSpinner-Rust/crates/compiler" }
+yarnspinner_runtime = { path = "../YarnSpinner-Rust/crates/runtime" }
 

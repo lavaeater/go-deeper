@@ -11,7 +11,7 @@
 
 use bevy::math::IVec3;
 use noise::{NoiseFn, Simplex};
-use rand::{Rng, SeedableRng, rngs::StdRng};
+use rand::{RngExt as _, SeedableRng, rngs::StdRng};
 use std::f64::consts::TAU;
 
 use super::{
