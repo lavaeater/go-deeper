@@ -76,7 +76,7 @@ impl PlayerInput {
     }
 }
 
-fn on_modal_add(_: On<Add, Modal>, mut commands: Commands, players_q: Query<Entity, With<Player>>) {
+fn on_modal_add(_: On<Add<Modal>>, mut commands: Commands, players_q: Query<Entity, With<Player>>) {
     // TODO: only do that for the player that called the modal
     for e in players_q.iter() {
         commands.entity(e).insert_if_new(modal_ctx_active());

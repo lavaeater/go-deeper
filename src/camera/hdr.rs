@@ -10,11 +10,11 @@ pub(super) fn plugin(app: &mut App) {
 }
 
 fn make_hdr_compatible(
-    add: On<Add, Camera>,
+    add: On<Add<Camera>>,
     mut cameras: Query<&mut Camera>,
     mut commands: Commands,
 ) {
-    let entity = add.entity;
+    let entity = add.event_target();
     let mut camera = cameras.get_mut(entity).unwrap();
     if camera.order == 0 {
         // Use the world model camera to determine tonemapping.

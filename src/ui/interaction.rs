@@ -13,7 +13,7 @@ pub(super) fn plugin(app: &mut App) {
 }
 
 fn apply_palette_on_click(
-    click: On<Pointer<Click>>,
+    click: On<PointerClick>,
     mut palette_q: Query<(
         &PaletteSet,
         &mut BorderColor,
@@ -36,7 +36,7 @@ fn apply_palette_on_click(
 }
 
 fn apply_palette_on_release(
-    click: On<Pointer<Release>>,
+    click: On<PointerRelease>,
     mut palette_q: Query<(
         &PaletteSet,
         &mut BorderColor,
@@ -59,7 +59,7 @@ fn apply_palette_on_release(
 }
 
 fn apply_palette_on_over(
-    hover: On<Pointer<Over>>,
+    hover: On<PointerOver>,
     mut palette_q: Query<(
         &PaletteSet,
         &mut BorderColor,
@@ -82,7 +82,7 @@ fn apply_palette_on_over(
 }
 
 fn apply_palette_on_out(
-    hover: On<Pointer<Out>>,
+    hover: On<PointerOut>,
     mut palette_q: Query<(
         &PaletteSet,
         &mut BorderColor,
@@ -106,7 +106,7 @@ fn apply_palette_on_out(
 }
 
 fn play_sound_effect_on_click(
-    on: On<Pointer<Click>>,
+    on: On<PointerClick>,
     btn_q: Query<&Button>,
     settings: Res<Settings>,
     sources: If<Res<AudioSources>>,
@@ -122,7 +122,7 @@ fn play_sound_effect_on_click(
 }
 
 fn play_sound_effect_on_over(
-    on: On<Pointer<Over>>,
+    on: On<PointerOver>,
     btn_q: Query<&Button>,
     settings: Res<Settings>,
     sources: If<Res<AudioSources>>,
@@ -138,6 +138,6 @@ fn play_sound_effect_on_over(
 }
 
 // TODO: adding Disabled observer
-// fn on_disable(disable: On<Add, Disabled>, mut commands: Commands) {
+// fn on_disable(disable: On<Add<Disabled>>, mut commands: Commands) {
 //      // painting button gray or something
 // }

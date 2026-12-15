@@ -1,9 +1,8 @@
 use super::*;
 use bevy::{
     light::{AtmosphereEnvironmentMapLight, CascadeShadowConfigBuilder, light_consts::lux},
-    pbr::{
-        Atmosphere, AtmosphereMode, AtmosphereSettings, DistanceFog, FogFalloff, ScatteringMedium,
-    },
+    light::{Atmosphere, atmosphere::ScatteringMedium},
+    pbr::{AtmosphereMode, AtmosphereSettings, DistanceFog, FogFalloff},
 };
 use serde::{Deserialize, Serialize};
 use std::f32::consts::PI;
@@ -22,6 +21,7 @@ pub fn add_skybox_to_camera(
     camera: Single<Entity, With<SceneCamera>>,
     mut commands: Commands,
     mut scattering_mediums: ResMut<Assets<ScatteringMedium>>,
+    atmospheres: Query<(), With<Atmosphere>>,
 ) -> Result {
     let cascade_shadow_config = CascadeShadowConfigBuilder {
         first_cascade_far_bound: 0.3,
@@ -42,7 +42,7 @@ pub fn add_skybox_to_camera(
         DespawnOnExit(Screen::Gameplay),
         DirectionalLight {
             color: colors::SUN,
-            shadows_enabled: true,
+            shadow_maps_enabled: true,
             illuminance: lux::AMBIENT_DAYLIGHT,
             ..Default::default()
         },
@@ -57,7 +57,7 @@ pub fn add_skybox_to_camera(
             color: colors::MOON,
             // Second shadow-casting light doubles the shadow-map passes over the terrain;
             // `low_spec` keeps only the Sun casting shadows.
-            shadows_enabled: cfg!(not(feature = "low_spec")),
+            shadow_maps_enabled: cfg!(not(feature = "low_spec")),
             illuminance: 24.0,
             ..Default::default()
         },
@@ -65,15 +65,23 @@ pub fn add_skybox_to_camera(
         cascade_shadow_config,
     ));
 
+    // Since Bevy 0.20 the atmosphere is its own entity (the planet, placed below the
+    // origin), and each camera that renders it carries `AtmosphereSettings`. This
+    // system runs on every visit to the title screen, so spawn the planet only once.
+    if atmospheres.is_empty() {
+        // TODO: experiment with scattering medium
+        commands.spawn((
+            Name::new("Atmosphere"),
+            Atmosphere::earth(scattering_mediums.add(ScatteringMedium::default())),
+        ));
+    }
+
     commands.entity(*camera).insert((
         // This is the component that enables atmospheric scattering for a camera
-        // TODO: experiment with scattering medium
-        Atmosphere::earthlike(scattering_mediums.add(ScatteringMedium::default())),
         // The scene is in units of 10km, so we need to scale up the
         // aerial view lut distance and set the scene scale accordingly.
         // Most usages of this feature will not need to adjust this.
         AtmosphereSettings {
-            scene_units_to_m: 1.0,
             aerial_view_lut_max_distance: 40_000.0, //  40 km for a vast scene
 
             // Higher resolution LUTs for smoother gradients and details

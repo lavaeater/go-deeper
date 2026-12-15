@@ -82,12 +82,12 @@ pub struct Back {
 }
 
 pub fn click_go_to(
-    on: On<Pointer<Click>>,
+    on: On<PointerClick>,
     screens: Query<&Screen>,
     parent_q: Query<&ChildOf>,
     mut commands: Commands,
 ) {
-    if let Ok(screen) = parent_q.get(on.entity)
+    if let Ok(screen) = parent_q.get(on.event_target())
         && let Ok(screen) = screens.get(screen.parent())
     {
         commands.trigger(GoTo(screen.clone()));

@@ -4,5 +4,5 @@
 # to the same date together, or each one misses the others' cache.
 [toolchain]
 channel = "nightly-2026-10-12"
-components = ["rustfmt", "clippy"]
+components = ["rustfmt", "clippy", "rust-src"]
 targets = ["wasm32-unknown-unknown", "x86_64-pc-windows-gnu"]

@@ -50,7 +50,7 @@ pub fn spawn_player(
         return;
     };
 
-    let mesh = SceneRoot(sub_gltf.scenes[0].clone());
+    let mesh = WorldAssetRoot(sub_gltf.scenes[0].clone());
     // Spawn in the middle of the carved-open start chunk (find_open_spawn is a safety net).
     let desired = (terrain::START_CHUNK.as_vec3() + Vec3::splat(0.5)) * terrain::CHUNK_WORLD_SIZE;
     let pos = Transform::from_translation(terrain::find_open_spawn(field.0.as_ref(), desired));
@@ -83,7 +83,7 @@ pub fn spawn_player(
                     outer_angle: 0.6,
                     inner_angle: 0.35,
                     color: Color::srgb(0.85, 0.95, 1.0),
-                    shadows_enabled: false,
+                    shadow_maps_enabled: false,
                     ..default()
                 },
                 Transform::default(),
@@ -110,7 +110,7 @@ pub fn spawn_player(
 }
 
 fn player_post_spawn(
-    on: On<Add, Player>,
+    on: On<Add<Player>>,
     mut players: Query<&mut Player>,
     // mut commands: &mut Commands,
 ) {

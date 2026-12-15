@@ -1,5 +1,5 @@
 use super::*;
-use bevy::ecs::system::IntoObserverSystem;
+use bevy::ecs::observer::IntoEntityObserver;
 use std::borrow::Cow;
 
 /// A root UI node that fills the window and centers its content.
@@ -49,11 +49,9 @@ pub fn header(opts: impl Into<Props>) -> impl Bundle {
 }
 
 // A regular wide button with text and an action defined as an [`Observer`].
-pub fn btn_big<E, B, M, I>(opts: impl Into<Props>, action: I) -> impl Bundle
+pub fn btn_big<M, I>(opts: impl Into<Props>, action: I) -> impl Bundle
 where
-    E: EntityEvent,
-    B: Bundle,
-    I: IntoObserverSystem<E, B, M>,
+    I: IntoEntityObserver<M> + Sync,
 {
     let opts: Props = opts.into();
     let new_node = Node {
@@ -69,11 +67,9 @@ where
 }
 
 // A small square button with text and an action defined as an [`Observer`].
-pub fn btn_small<E, B, M, I>(opts: impl Into<Props>, action: I) -> impl Bundle
+pub fn btn_small<M, I>(opts: impl Into<Props>, action: I) -> impl Bundle
 where
-    E: EntityEvent,
-    B: Bundle,
-    I: IntoObserverSystem<E, B, M>,
+    I: IntoEntityObserver<M> + Sync,
 {
     let opts: Props = opts.into();
     let new_node = Node {
@@ -90,14 +86,11 @@ where
 
 /// A simple button with text and an action defined as an [`Observer`]. The button's layout is provided by `button_bundle`.
 /// Background color is set by [`PaletteSet`]
-pub fn btn<E, B, M, I>(opts: impl Into<Props>, action: I) -> impl Bundle
+pub fn btn<M, I>(opts: impl Into<Props>, action: I) -> impl Bundle
 where
-    E: EntityEvent,
-    B: Bundle,
-    I: IntoObserverSystem<E, B, M>,
+    I: IntoEntityObserver<M> + Sync,
 {
     let mut opts: Props = opts.into();
-    let action = IntoObserverSystem::into_system(action);
 
     (
         Button,
@@ -130,16 +123,14 @@ where
 }
 
 // courtesy of @jannhohenheim
-pub(crate) fn plus_minus_bar<E, B, M, I1, I2>(
+pub(crate) fn plus_minus_bar<M1, M2, I1, I2>(
     label_marker: impl Component,
     lower: I1,
     raise: I2,
 ) -> impl Bundle
 where
-    E: EntityEvent,
-    B: Bundle,
-    I1: IntoObserverSystem<E, B, M>,
-    I2: IntoObserverSystem<E, B, M>,
+    I1: IntoEntityObserver<M1> + Sync,
+    I2: IntoEntityObserver<M2> + Sync,
 {
     (
         Node {

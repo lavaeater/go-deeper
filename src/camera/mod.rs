@@ -7,7 +7,7 @@ use bevy::{anti_alias::taa::TemporalAntiAliasing, pbr::ScreenSpaceAmbientOcclusi
 use bevy::post_process::bloom::Bloom;
 use bevy::{
     camera::Exposure, core_pipeline::tonemapping::Tonemapping, light::ShadowFilteringMethod,
-    render::view::Hdr,
+    camera::Hdr,
 };
 
 // mod gamepad_cursor;

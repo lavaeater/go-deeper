@@ -104,7 +104,7 @@ pub struct ClearModals(pub Entity);
 
 // TODO: the event entity will be th ebutton
 pub fn click_pop_modal(
-    _: On<Pointer<Click>>,
+    _: On<PointerClick>,
     mut commands: Commands,
     players_q: Query<Entity, With<Player>>,
 ) {

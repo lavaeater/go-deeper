@@ -156,7 +156,7 @@ pub fn keybind_editor(_keybind: &InputSettings) -> impl Bundle {
 // }
 //
 // fn delete_binding(
-//     trigger: On<Pointer<Click>>,
+//     trigger: On<PointerClick>,
 //     mut binding_buttons: Query<(&Name, &mut BindingButton)>,
 //     delete_buttons: Query<&DeleteButton>,
 // ) {
@@ -169,7 +169,7 @@ pub fn keybind_editor(_keybind: &InputSettings) -> impl Bundle {
 // }
 //
 // fn show_binding_dialog(
-//     trigger: On<Pointer<Click>>,
+//     trigger: On<PointerClick>,
 //     mut commands: Commands,
 //     root_entity: Single<Entity, (With<Node>, Without<ChildOf>)>,
 //     names: Query<&Name>,
@@ -285,7 +285,7 @@ pub fn keybind_editor(_keybind: &InputSettings) -> impl Bundle {
 // }
 //
 // fn replace_binding(
-//     _on: On<Pointer<Click>>,
+//     _on: On<PointerClick>,
 //     mut commands: Commands,
 //     dialog: Single<(Entity, &ConflictDialog)>,
 //     mut buttons: Query<(&Name, &mut BindingButton)>,
@@ -307,7 +307,7 @@ pub fn keybind_editor(_keybind: &InputSettings) -> impl Bundle {
 // }
 //
 // fn cancel_replace_binding(
-//     _on: On<Pointer<Click>>,
+//     _on: On<PointerClick>,
 //     mut commands: Commands,
 //     dialog: Single<Entity, With<ConflictDialog>>,
 // ) {
@@ -316,7 +316,7 @@ pub fn keybind_editor(_keybind: &InputSettings) -> impl Bundle {
 // }
 //
 // fn apply(
-//     _on: On<Pointer<Click>>,
+//     _on: On<PointerClick>,
 //     mut commands: Commands,
 //     mut settings: ResMut<Settings>,
 //     buttons: Query<(&BindingButton, &BindingInfo)>,

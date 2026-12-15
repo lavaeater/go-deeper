@@ -2,7 +2,7 @@
 
 use super::*;
 use crate::scene::spawn_level;
-use bevy::scene::SceneInstance;
+use bevy::world_serialization::{WorldAssetRoot, WorldInstance, WorldInstanceSpawner};
 
 pub(super) fn plugin(app: &mut App) {
     app.add_systems(
@@ -26,9 +26,9 @@ fn spawn_level_loading_screen(mut commands: Commands) {
 
 fn advance_to_title(
     mut next_screen: ResMut<NextState<Screen>>,
-    scene_spawner: Res<SceneSpawner>,
-    scene_instances: Query<&SceneInstance>,
-    just_added_scenes: Query<(), (With<SceneRoot>, Without<SceneInstance>)>,
+    scene_spawner: Res<WorldInstanceSpawner>,
+    scene_instances: Query<&WorldInstance>,
+    just_added_scenes: Query<(), (With<WorldAssetRoot>, Without<WorldInstance>)>,
     just_added_meshes: Query<(), Added<Mesh3d>>,
 ) {
     if !(just_added_meshes.is_empty() && just_added_scenes.is_empty()) {

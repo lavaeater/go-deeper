@@ -1,0 +1,22 @@
+# Vendored copy of bevy_shuffle_bag 0.6.0 (MIT/Apache, Jan Hohenheim,
+# https://github.com/janhohenheim/bevy_shuffle_bag) with Bevy bumped to 0.20.
+# Upstream has no Bevy 0.20 release or branch yet. Drop this copy, and the
+# [patch.crates-io] entry in ../../Cargo.toml, once it does.
+[package]
+edition = "2024"
+name = "bevy_shuffle_bag"
+version = "0.6.0"
+authors = ["Jan Hohenheim <jan@hohenheim.ch>"]
+description = "A crate for shuffling collections in Bevy"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/janhohenheim/bevy_shuffle_bag"
+
+[features]
+bevy_assets = ["bevy/bevy_asset"]
+default = ["bevy_assets"]
+serialize = ["dep:serde"]
+
+[dependencies]
+bevy = { version = "0.20", default-features = false }
+rand = "0.10"
+serde = { version = "1", features = ["derive"], optional = true }

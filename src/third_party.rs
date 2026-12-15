@@ -12,10 +12,8 @@ pub use bevy_top_down_camera::{TopDownCameraPlugin, TopDownCameraTarget};
 pub fn plugin(app: &mut App) {
     app.add_plugins((
         FixPointerUnlockPlugin,
-        #[cfg(feature = "native")]
-        SeedlingPlugin::default(),
-        #[cfg(feature = "web")]
-        SeedlingPlugin::new_web_audio(),
+        // The web_audio feature (enabled by our `web` feature) adds the Web Audio backend.
+        SeedlingPlugins,
         EnhancedInputPlugin,
         SkeinPlugin::default(),
         PhysicsPlugins::default(),

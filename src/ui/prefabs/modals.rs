@@ -1,9 +1,9 @@
 use super::*;
 
-pub fn click_to_menu(_: On<Pointer<Click>>, mut commands: Commands) {
+pub fn click_to_menu(_: On<PointerClick>, mut commands: Commands) {
     commands.trigger(GoTo(Screen::Title));
 }
-pub fn click_spawn_settings(on: On<Pointer<Click>>, mut commands: Commands) {
+pub fn click_spawn_settings(on: On<PointerClick>, mut commands: Commands) {
     commands.trigger(NewModal {
         entity: on.entity,
         modal: Modal::Settings,

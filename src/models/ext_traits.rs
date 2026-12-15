@@ -10,6 +10,7 @@ use easy_ext::ext;
 /// pub fn spawn(
 ///     models: Res<Models>,
 ///     gltf_assets: Res<Assets<Gltf>>,
+///     asset_server: Res<AssetServer>,
 ///     mut meshes: ResMut<Assets<Mesh>>,
 ///     mut commands: Commands,
 /// ) {
@@ -19,6 +20,7 @@ use easy_ext::ext;
 ///
 ///     commands.spawn_colliding_mesh(
 ///         obj,
+///         &asset_server,
 ///         &meshes,
 ///         &gltf_meshes,
 ///         Transform::from_scale(Vec3::splat(3.0)),
@@ -30,12 +32,21 @@ impl Commands<'_, '_> {
     pub fn spawn_colliding_mesh(
         &mut self,
         gltf: &Gltf,
+        asset_server: &AssetServer,
         meshes: &ResMut<Assets<Mesh>>,
         gltf_meshes: &Res<Assets<GltfMesh>>,
         bundle: impl Bundle + Clone,
     ) {
         let mesh = gltf.meshes[0].clone();
-        let material = gltf.materials[0].clone();
+        // `gltf.materials` holds `GltfMaterial`s since Bevy 0.20. bevy_pbr adds the
+        // `StandardMaterial` made from each one under the label `<material label>/std`.
+        let material: Handle<StandardMaterial> = gltf.materials[0]
+            .path()
+            .and_then(|path| {
+                let label = path.label()?;
+                Some(asset_server.load(path.clone().with_label(format!("{label}/std"))))
+            })
+            .unwrap_or_default();
         if let Some(mesh) = gltf_meshes.get(&mesh) {
             for primitive in &mesh.primitives {
                 let mesh = primitive.mesh.clone();

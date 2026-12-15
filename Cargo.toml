@@ -9,7 +9,7 @@ repository = "https://github.com/Tommie Nygren <tommie.nygren@gmail.com>/go-deep
 keywords = ["bevy", "game", "third-person", "topdown", "gamedev"]
 
 [dependencies.bevy]
-version = "0.19.0"
+version = "0.20.1"
 default-features = false
 features = [
 #     "3d",
@@ -34,27 +34,28 @@ features = [
 ]
 
 [dependencies]
-bevy_fix_cursor_unlock_web = "0.3"
-bevy_perf_ui = { version = "0.7.0", optional = true }                     # performance UI
-bevy-inspector-egui = { version = "0.37.0", optional = true }             # entity inspector
-bevy_skein = "0.6.0"                                                      # blender integration
+bevy_fix_cursor_unlock_web = "0.5"
+bevy_perf_ui = { version = "0.8.0", optional = true }                     # performance UI
+bevy-inspector-egui = { version = "0.38.0", optional = true }             # entity inspector
+bevy_skein = "0.7.0"                                                      # blender integration
 
 bevy_third_person_camera = { version = "0.4.0", optional = true }         # 3rd person camera
-bevy_top_down_camera = { version = "0.4.0", optional = true }             # top down camera
+bevy_top_down_camera = { version = "0.5.0", optional = true }             # top down camera
 
-avian3d = { version = "0.7.0", default-features = false, features = ["parry-f32", "3d", "f32"] }
-bevy_sprinkles = "0.3.0"                                                # 3d particles
-bevy_ahoy =   { version = "0.1.0", default-features = false }      # character controller
-bevy_enhanced_input = { version = "0.26.0", features = ["serialize"] }    # keyboard/gamepad input
+avian3d = { version = "0.8.0", default-features = false, features = ["parry-f32", "3d", "collider-from-mesh"] }
+# 3d particles. Its `bevy-0.20` branch (no release yet); the rev aliens-vs-suburbia pins.
+bevy_sprinkles = { git = "https://github.com/doceazedo/sprinkles", rev = "7d8cae40af1213990e2586dd20474ba4c91d8539" }
+bevy_ahoy = { version = "0.3.0", default-features = false }             # character controller
+bevy_enhanced_input = { version = "0.27.2", features = ["serialize"] }    # keyboard/gamepad input
 
-bevy_shuffle_bag = "0.5.0"                                                # deterministically random container
-bevy_seedling = { version = "0.8", features = ["hrtf"] }                # audio plugin using firewheel
-# Pinned to the exact rev bevy_seedling uses, so `src/audio/fdsp_host.rs`
+bevy_shuffle_bag = "0.6.0"                                                # deterministically random container
+bevy_seedling = { version = "0.9", features = ["hrtf"] }                # audio plugin using firewheel
+# Must be the firewheel version bevy_seedling uses, so `src/audio/fdsp_host.rs`
 # builds against the same firewheel the audio graph runs on.
-firewheel = { git = "https://github.com/BillyDM/Firewheel", rev = "fdf9fbb", default-features = false }
+firewheel = { version = "0.15", default-features = false }
 
 # dialogue
-bevy_yarnspinner = "0.8.0"
+bevy_yarnspinner = "0.10.0"
 
 # to play with
 # bevy_open_vat
@@ -170,17 +171,8 @@ collapsible_if = "allow"           # Queries may access many components, which w
 nonstandard_macro_braces = "warn"   # Make sure macros use their standard braces, such as `[]` for `bevy_ecs::children!`.
 
 [patch.crates-io]
-bevy_ahoy = { git = "https://github.com/lavaeater/bevy_ahoy" }
-bevy_perf_ui = { git = "https://github.com/lavaeater/perf_ui" }
-# Upstream master is already on Bevy 0.19 (published 0.7.2 is not).
-bevy_seedling = { git = "https://github.com/corvusprudens/bevy_seedling" }
-bevy_fix_cursor_unlock_web = { path = "../bevy_fix_cursor_unlock_web" }
-# Local Bevy 0.19 bumps; swap to git URLs once these are forked to GitHub.
-bevy_shuffle_bag = { path = "../bevy_shuffle_bag" }
-bevy_third_person_camera = { path = "../bevy_third_person_camera" }
-bevy_yarnspinner = { path = "../YarnSpinner-Rust/crates/bevy_plugin" }
-yarnspinner = { path = "../YarnSpinner-Rust/crates/yarnspinner" }
-yarnspinner_core = { path = "../YarnSpinner-Rust/crates/core" }
-yarnspinner_compiler = { path = "../YarnSpinner-Rust/crates/compiler" }
-yarnspinner_runtime = { path = "../YarnSpinner-Rust/crates/runtime" }
-
+# No Bevy 0.20 release or branch upstream: a vendored copy with the version bump.
+bevy_shuffle_bag = { path = "vendor/bevy_shuffle_bag" }
+# Upstream PR #51 (Bevy 0.20 + avian3d 0.8); master is still on Bevy 0.18. Pinned so it
+# cannot move under us. Drop once a 0.20 release is published.
+bevy_third_person_camera = { git = "https://github.com/AndrewCS149/bevy_third_person_camera", rev = "8cacd7905e2425feb8ec0f5b627c0e4ab7c5d88d" }

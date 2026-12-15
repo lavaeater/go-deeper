@@ -37,7 +37,7 @@ markers!(DiagnosticsLabel, DebugUiLabel);
 // ============================ CONTROL KNOBS OBSERVERS ============================
 
 pub fn save_settings(
-    _: On<Pointer<Click>>,
+    _: On<PointerClick>,
     settings: Res<Settings>,
     children_q: Query<&Children>,
     root: Query<&Children, With<SaveSettingsLabel>>,
@@ -110,7 +110,7 @@ fn update_tab_content(
 // ============================ +/- BUTTON HOOKS ============================
 
 fn fov_lower(
-    _: On<Pointer<Click>>,
+    _: On<PointerClick>,
     cfg: Res<Config>,
     mut settings: ResMut<Settings>,
     mut world_model_projection: Single<&mut Projection>,
@@ -124,7 +124,7 @@ fn fov_lower(
 }
 
 fn fov_raise(
-    _: On<Pointer<Click>>,
+    _: On<PointerClick>,
     cfg: Res<Config>,
     mut settings: ResMut<Settings>,
     mut world_model_projection: Single<&mut Projection>,
@@ -145,7 +145,7 @@ fn update_fov_label(settings: Res<Settings>, mut label: Single<&mut Text, With<F
 
 // GENERAL
 fn general_lower(
-    _: On<Pointer<Click>>,
+    _: On<PointerClick>,
     cfg: ResMut<Config>,
     mut settings: ResMut<Settings>,
     mut general: Single<&mut VolumeNode, With<MainBus>>,
@@ -156,7 +156,7 @@ fn general_lower(
 }
 
 fn general_raise(
-    _: On<Pointer<Click>>,
+    _: On<PointerClick>,
     cfg: ResMut<Config>,
     mut settings: ResMut<Settings>,
     mut general: Single<&mut VolumeNode, With<MainBus>>,
@@ -177,7 +177,7 @@ fn update_general_volume_label(
 
 // MUSIC
 fn music_lower(
-    _: On<Pointer<Click>>,
+    _: On<PointerClick>,
     cfg: ResMut<Config>,
     mut settings: ResMut<Settings>,
     mut music: Single<&mut VolumeNode, With<SamplerPool<MusicPool>>>,
@@ -188,7 +188,7 @@ fn music_lower(
 }
 
 fn music_raise(
-    _: On<Pointer<Click>>,
+    _: On<PointerClick>,
     cfg: ResMut<Config>,
     mut settings: ResMut<Settings>,
     mut music: Single<&mut VolumeNode, With<SamplerPool<MusicPool>>>,
@@ -209,7 +209,7 @@ fn update_music_volume_label(
 
 // SFX
 fn sfx_lower(
-    _: On<Pointer<Click>>,
+    _: On<PointerClick>,
     cfg: ResMut<Config>,
     mut settings: ResMut<Settings>,
     mut sfx: Single<&mut VolumeNode, With<SoundEffectsBus>>,
@@ -220,7 +220,7 @@ fn sfx_lower(
 }
 
 fn sfx_raise(
-    _: On<Pointer<Click>>,
+    _: On<PointerClick>,
     cfg: ResMut<Config>,
     mut settings: ResMut<Settings>,
     mut sfx: Single<&mut VolumeNode, With<SoundEffectsBus>>,
@@ -241,8 +241,8 @@ fn update_sfx_volume_label(
 
 // ============================ OTHER BUTTON HOOKS ============================
 
-fn switch_to_tab(tab: UiTab) -> impl Fn(On<Pointer<Click>>, ResMut<ActiveTab>) + Clone {
-    move |_: On<Pointer<Click>>, mut active_tab: ResMut<ActiveTab>| {
+fn switch_to_tab(tab: UiTab) -> impl Fn(On<PointerClick>, ResMut<ActiveTab>) + Clone {
+    move |_: On<PointerClick>, mut active_tab: ResMut<ActiveTab>| {
         active_tab.0 = tab;
     }
 }
@@ -264,7 +264,7 @@ fn to_the_right_tab(_: On<Start<CycleTab>>, mut active_tab: ResMut<ActiveTab>) {
 }
 
 fn click_toggle_vsync(
-    _: On<Pointer<Click>>,
+    _: On<PointerClick>,
     mut windows: Query<&mut Window, With<PrimaryWindow>>,
 ) -> Result {
     for mut window in windows.iter_mut() {
@@ -281,7 +281,7 @@ fn click_toggle_vsync(
 
 #[cfg(feature = "dev")]
 fn click_toggle_diagnostics(
-    _: On<Pointer<Click>>,
+    _: On<PointerClick>,
     mut state: ResMut<GameState>,
     mut perf_ui: Query<&mut Node, With<PerfUi>>,
     mut label: Query<&mut Text, With<DiagnosticsLabel>>,
@@ -304,7 +304,7 @@ fn click_toggle_diagnostics(
 
 #[cfg(feature = "dev")]
 fn click_toggle_debug_ui(
-    _: On<Pointer<Click>>,
+    _: On<PointerClick>,
     children: Query<&Children>,
     mut commands: Commands,
     mut state: ResMut<GameState>,
@@ -324,7 +324,7 @@ fn click_toggle_debug_ui(
 }
 
 fn click_toggle_sun_cycle(
-    _: On<Pointer<Click>>,
+    _: On<PointerClick>,
     children: Query<&Children>,
     commands: Commands,
     mut settings: ResMut<Settings>,
@@ -348,7 +348,7 @@ fn click_toggle_sun_cycle(
 }
 
 fn click_toggle_settings(
-    click: On<Pointer<Click>>,
+    click: On<PointerClick>,
     mut commands: Commands,
     screen: Res<State<Screen>>,
     mut next_screen: ResMut<NextState<Screen>>,

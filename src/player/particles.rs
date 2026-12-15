@@ -1,6 +1,6 @@
 use super::*;
 use crate::asset_loading::Particles;
-use bevy_sprinkles::prelude::ParticleSystem3D;
+use bevy_sprinkles::prelude::Particles3d;
 
 pub fn plugin(app: &mut App) {
     // app.add_observer(land_particles);
@@ -42,8 +42,6 @@ fn land_particles(
 
     commands.spawn((
         pos,
-        ParticleSystem3D {
-            handle: particles.wind_spin.clone(),
-        },
+        Particles3d(particles.wind_spin.clone()),
     ));
 }

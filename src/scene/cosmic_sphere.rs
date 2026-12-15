@@ -1,8 +1,9 @@
 use super::*;
 use bevy::{
-    pbr::{ExtendedMaterial, MaterialExtension, OpaqueRendererMethod, StandardMaterial},
+    material::OpaqueRendererMethod,
+    pbr::{ExtendedMaterial, MaterialExtension, StandardMaterial},
     render::render_resource::*,
-    scene::SceneInstanceReady,
+    world_serialization::WorldInstanceReady,
     shader::ShaderRef,
 };
 
@@ -42,7 +43,7 @@ fn update_cosmic_sphere_time(time: Res<Time>, mut materials: ResMut<Assets<Cosmi
 }
 
 pub fn setup_cosmic_sphere(
-    _: On<SceneInstanceReady>,
+    _: On<WorldInstanceReady>,
     cosmic_spheres: Query<Entity, With<CosmicSphere>>,
     mut commands: Commands,
     mut materials: ResMut<Assets<CosmicSphereMaterial>>,

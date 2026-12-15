@@ -5,7 +5,7 @@
 
 use super::*;
 use bevy::light::AtmosphereEnvironmentMapLight;
-use bevy::pbr::{Atmosphere, AtmosphereSettings, DistanceFog, FogFalloff};
+use bevy::pbr::{AtmosphereSettings, DistanceFog, FogFalloff};
 
 /// Deep-water color, used for BOTH the background and the fog so distant terrain dissolves
 /// seamlessly into the water instead of ending at a visible edge.
@@ -29,7 +29,8 @@ fn go_underwater(
     // Replace the earthlike sky with deep water: remove atmosphere, add dense tinted fog.
     commands
         .entity(*camera)
-        .remove::<Atmosphere>()
+        // Without `AtmosphereSettings` the camera stops rendering the atmosphere
+        // (since Bevy 0.20 the `Atmosphere` itself is a separate planet entity).
         .remove::<AtmosphereSettings>()
         .remove::<AtmosphereEnvironmentMapLight>()
         .insert(DistanceFog {
