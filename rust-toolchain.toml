@@ -1,9 +1,8 @@
+# Pinned to the nightly that aliens-vs-suburbia and civilization build with
+# (rustc 1.101.0-nightly 080cc2714 2026-10-11), so kache serves this project from
+# the same cache entries. kache keys on the exact compiler: bump every Bevy project
+# to the same date together, or each one misses the others' cache.
 [toolchain]
-
-channel = "nightly"
-targets = [
-    "x86_64-unknown-linux-gnu",
-    "wasm32-unknown-unknown",
-    "x86_64-pc-windows-gnu"
-]
-components = ["rustc", "cargo", "clippy", "rustc-codegen-cranelift-preview"]
+channel = "nightly-2026-10-12"
+components = ["rustfmt", "clippy"]
+targets = ["wasm32-unknown-unknown", "x86_64-pc-windows-gnu"]

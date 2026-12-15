@@ -11,6 +11,7 @@ clean-build = { dependencies = ["clean", "build", "lint"] }
 command = "cargo"
 args = [
     "check",
+    "-Zbuild-std=std,panic_abort",
     "--config", "profile.web.inherits='dev'",
     "--profile", "ci",
     "--no-default-features",
